@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kwenda — The first fully-featured programming language with native Swahili syntax. Making coding accessible to 200+ million Swahili speakers worldwide." />
+  <title>Kwenda — Programming in Swahili</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ───────────── NAV ───────────── -->
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#" class="nav__logo">
+        <span class="logo-mark">K</span>
+        <span class="logo-text">wenda</span>
+      </a>
+      <ul class="nav__links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#syntax">Syntax</a></li>
+        <li><a href="#market">Market</a></li>
+        <li><a href="#roadmap">Roadmap</a></li>
+        <li>
+          <a href="https://github.com/limo39/Kwenda" target="_blank" rel="noopener" class="btn btn--ghost btn--sm">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.386-1.332-1.755-1.332-1.755-1.09-.745.083-.73.083-.73 1.205.085 1.84 1.238 1.84 1.238 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23A11.52 11.52 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.29-1.552 3.297-1.23 3.297-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.807 5.625-5.48 5.92.43.372.815 1.102.815 2.222 0 1.606-.015 2.896-.015 3.286 0 .322.216.697.825.578C20.565 21.795 24 17.298 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            GitHub
+          </a>
+        </li>
+      </ul>
+      <button class="nav__burger" id="burger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ───────────── HERO ───────────── -->
+  <header class="hero" id="about">
+    <div class="hero__bg-grid" aria-hidden="true"></div>
+    <div class="hero__glow hero__glow--1" aria-hidden="true"></div>
+    <div class="hero__glow hero__glow--2" aria-hidden="true"></div>
+
+    <div class="container hero__content">
+      <div class="badge fade-up" style="--delay:0s">
+        <span class="badge__dot"></span>
+        Open Source · Built with Go · v1.0
+      </div>
+
+      <h1 class="hero__headline fade-up" style="--delay:.1s">
+        Code in <em class="gradient-text">Swahili</em>.<br>
+        Build the future.
+      </h1>
+
+      <p class="hero__sub fade-up" style="--delay:.2s">
+        Kwenda is the first fully-featured programming language with native Swahili syntax —
+        bringing software development to <strong>200+ million</strong> East African speakers
+        who deserve to code in their own language.
+      </p>
+
+      <div class="hero__ctas fade-up" style="--delay:.3s">
+        <a href="https://github.com/limo39/Kwenda" target="_blank" rel="noopener" class="btn btn--primary">
+          View on GitHub
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#syntax" class="btn btn--secondary">See the Language</a>
+      </div>
+
+      <div class="hero__stats fade-up" style="--delay:.45s">
+        <div class="stat">
+          <span class="stat__num">200M+</span>
+          <span class="stat__label">Swahili Speakers</span>
+        </div>
+        <div class="stat__divider" aria-hidden="true"></div>
+        <div class="stat">
+          <span class="stat__num">50+</span>
+          <span class="stat__label">Native Keywords</span>
+        </div>
+        <div class="stat__divider" aria-hidden="true"></div>
+        <div class="stat">
+          <span class="stat__num">100%</span>
+          <span class="stat__label">Open Source</span>
+        </div>
+        <div class="stat__divider" aria-hidden="true"></div>
+        <div class="stat">
+          <span class="stat__num">OOP</span>
+          <span class="stat__label">Full Support</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Live code window -->
+    <div class="container hero__demo fade-up" style="--delay:.5s">
+      <div class="code-window">
+        <div class="code-window__bar">
+          <span class="dot dot--red"></span>
+          <span class="dot dot--yellow"></span>
+          <span class="dot dot--green"></span>
+          <span class="code-window__title">hello_world.swh</span>
+        </div>
+        <pre class="code-window__body"><code id="demo-code"></code></pre>
+        <div class="code-window__output" id="demo-output">
+          <span class="output__label">Output</span>
+          <span id="output-text"></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ───────────── MISSION ───────────── -->
+  <section class="mission">
+    <div class="container mission__inner">
+      <blockquote class="mission__quote fade-up">
+        <p>"Karibu kwenye ulimwengu wa programu kwa Kiswahili."</p>
+        <footer>Welcome to the world of programming in Swahili.</footer>
+      </blockquote>
+      <p class="mission__body fade-up">
+        The global tech industry speaks one language — English. That shuts out billions of
+        brilliant minds. Kwenda changes that by giving Swahili speakers a professional-grade
+        language they can <em>read, write, and think in</em> — without translation.
+      </p>
+    </div>
+  </section>
+
+  <!-- ───────────── FEATURES ───────────── -->
+  <section class="features section" id="features">
+    <div class="container">
+      <div class="section-label fade-up">What Kwenda Offers</div>
+      <h2 class="section-title fade-up">A complete language, <br>not a toy.</h2>
+      <p class="section-sub fade-up">Every feature a modern developer needs, expressed in Swahili.</p>
+
+      <div class="features__grid">
+
+        <div class="feature-card fade-up" style="--delay:.05s">
+          <div class="feature-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3>Native Syntax</h3>
+          <p>All keywords — <code>kama</code>, <code>kazi</code>, <code>wakati</code> — are pure Swahili. Zero cognitive switching between languages.</p>
+        </div>
+
+        <div class="feature-card fade-up" style="--delay:.1s">
+          <div class="feature-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          </div>
+          <h3>Object-Oriented</h3>
+          <p>Full OOP with <code>darasa</code> (class), <code>unda</code> (constructor), <code>hii</code> (self), and class inheritance out of the box.</p>
+        </div>
+
+        <div class="feature-card fade-up" style="--delay:.15s">
+          <div class="feature-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3>Module System</h3>
+          <p>Multi-file projects with <code>leta</code> imports, module namespaces, and smart caching. Scale from scripts to apps.</p>
+        </div>
+
+        <div class="feature-card fade-up" style="--delay:.2s">
+          <div class="feature-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <h3>Bilingual Errors</h3>
+          <p>Error messages delivered in both Swahili and English, so learners debug and understand issues in context.</p>
+        </div>
+
+        <div class="feature-card fade-up" style="--delay:.25s">
+          <div class="feature-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <h3>Rich Data Types</h3>
+          <p>Numbers, strings (<code>maneno</code>), booleans (<code>kweli/uwongo</code>), arrays (<code>orodha</code>), and dictionaries (<code>kamusi</code>).</p>
+        </div>
+
+        <div class="feature-card fade-up" style="--delay:.3s">
+          <div class="feature-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <h3>File I/O</h3>
+          <p>Read, write, create, and manage files with built-in keywords. Real-world programs from day one.</p>
+        </div>
+
+        <div class="feature-card fade-up" style="--delay:.35s">
+          <div class="feature-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Error Handling</h3>
+          <p>Try-catch-finally with <code>jaribu</code>, <code>shika</code>, and <code>hatimaye</code>. Professional-grade resilience in Swahili.</p>
+        </div>
+
+        <div class="feature-card fade-up" style="--delay:.4s">
+          <div class="feature-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+          </div>
+          <h3>Interactive I/O</h3>
+          <p>Built-in <code>ingiza</code> for user input and <code>andika</code> for output — perfect for building interactive CLI programs.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── SYNTAX SHOWCASE ───────────── -->
+  <section class="syntax section" id="syntax">
+    <div class="container">
+      <div class="section-label fade-up">Language Tour</div>
+      <h2 class="section-title fade-up">Elegant. Expressive. <br>Unmistakably Swahili.</h2>
+
+      <div class="syntax__tabs fade-up">
+        <button class="tab active" data-tab="basics">Basics</button>
+        <button class="tab" data-tab="oop">OOP</button>
+        <button class="tab" data-tab="errors">Error Handling</button>
+        <button class="tab" data-tab="modules">Modules</button>
+      </div>
+
+      <div class="syntax__panels">
+
+        <div class="syntax__panel active" id="tab-basics">
+          <div class="dual-code">
+            <div class="dual-code__block">
+              <div class="dual-code__header">
+                <span class="lang-badge lang-badge--swahili">Kwenda (.swh)</span>
+              </div>
+              <pre><code class="swh"><span class="kw">kazi</span> <span class="fn">salamu</span>(<span class="type">maneno</span> jina) {
+    <span class="kw">andika</span>(<span class="str">"Habari, "</span> + jina + <span class="str">"!"</span>)
+}
+
+<span class="kw">kazi</span> <span class="fn">kuu</span>() {
+    <span class="type">maneno</span> jina = <span class="kw">ingiza</span>(<span class="str">"Jina lako ni nani? "</span>)
+    salamu(jina)
+
+    <span class="type">namba</span> i = <span class="num">1</span>
+    <span class="kw">wakati</span> i &lt;= <span class="num">5</span> {
+        <span class="kw">andika</span>(<span class="str">"Namba:"</span>, i)
+        i = i + <span class="num">1</span>
+    }
+}</code></pre>
+            </div>
+            <div class="dual-code__block">
+              <div class="dual-code__header">
+                <span class="lang-badge lang-badge--english">Python equivalent</span>
+              </div>
+              <pre><code class="py"><span class="kw">def</span> <span class="fn">greet</span>(name):
+    <span class="kw">print</span>(<span class="str">f"Hello, {name}!"</span>)
+
+<span class="kw">def</span> <span class="fn">main</span>():
+    name = <span class="kw">input</span>(<span class="str">"What is your name? "</span>)
+    greet(name)
+
+    i = <span class="num">1</span>
+    <span class="kw">while</span> i &lt;= <span class="num">5</span>:
+        <span class="kw">print</span>(<span class="str">"Number:"</span>, i)
+        i += <span class="num">1</span></code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="syntax__panel" id="tab-oop">
+          <div class="dual-code">
+            <div class="dual-code__block">
+              <div class="dual-code__header">
+                <span class="lang-badge lang-badge--swahili">Kwenda (.swh)</span>
+              </div>
+              <pre><code class="swh"><span class="kw">darasa</span> <span class="cls">Mtu</span> {
+    <span class="type">maneno</span> jina
+    <span class="type">namba</span>  umri
+
+    <span class="kw">kazi</span> <span class="fn">unda</span>(<span class="type">maneno</span> j, <span class="type">namba</span> u) {
+        <span class="kw">hii</span>.jina = j
+        <span class="kw">hii</span>.umri = u
+    }
+
+    <span class="kw">kazi</span> <span class="fn">salamu</span>() {
+        <span class="kw">andika</span>(<span class="str">"Habari! Mimi ni"</span>, <span class="kw">hii</span>.jina)
+    }
+}
+
+<span class="kw">kazi</span> <span class="fn">kuu</span>() {
+    <span class="type">kamusi</span> mtu = <span class="kw">unda</span> <span class="cls">Mtu</span>(<span class="str">"Amina"</span>, <span class="num">25</span>)
+    mtu.salamu()
+}</code></pre>
+            </div>
+            <div class="dual-code__block">
+              <div class="dual-code__header">
+                <span class="lang-badge lang-badge--english">Python equivalent</span>
+              </div>
+              <pre><code class="py"><span class="kw">class</span> <span class="cls">Person</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, name, age):
+        self.name = name
+        self.age  = age
+
+    <span class="kw">def</span> <span class="fn">greet</span>(self):
+        <span class="kw">print</span>(<span class="str">f"Hello! I am {self.name}"</span>)
+
+<span class="kw">def</span> <span class="fn">main</span>():
+    person = Person(<span class="str">"Amina"</span>, <span class="num">25</span>)
+    person.greet()</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="syntax__panel" id="tab-errors">
+          <div class="dual-code">
+            <div class="dual-code__block">
+              <div class="dual-code__header">
+                <span class="lang-badge lang-badge--swahili">Kwenda (.swh)</span>
+              </div>
+              <pre><code class="swh"><span class="kw">kazi</span> <span class="fn">gawanya</span>(<span class="type">namba</span> a, <span class="type">namba</span> b) <span class="type">namba</span> {
+    <span class="kw">kama</span> b == <span class="num">0</span> {
+        <span class="kw">tupa</span> <span class="str">"Haiwezekani kugawanya na sifuri"</span>
+    }
+    <span class="kw">rudisha</span> a / b
+}
+
+<span class="kw">kazi</span> <span class="fn">kuu</span>() {
+    <span class="kw">jaribu</span> {
+        <span class="type">namba</span> jibu = gawanya(<span class="num">10</span>, <span class="num">0</span>)
+        <span class="kw">andika</span>(<span class="str">"Jibu:"</span>, jibu)
+    } <span class="kw">shika</span> (kosa) {
+        <span class="kw">andika</span>(<span class="str">"Hitilafu:"</span>, kosa)
+    } <span class="kw">hatimaye</span> {
+        <span class="kw">andika</span>(<span class="str">"Imekamilika."</span>)
+    }
+}</code></pre>
+            </div>
+            <div class="dual-code__block">
+              <div class="dual-code__header">
+                <span class="lang-badge lang-badge--english">Python equivalent</span>
+              </div>
+              <pre><code class="py"><span class="kw">def</span> <span class="fn">divide</span>(a, b):
+    <span class="kw">if</span> b == <span class="num">0</span>:
+        <span class="kw">raise</span> ValueError(<span class="str">"Cannot divide by zero"</span>)
+    <span class="kw">return</span> a / b
+
+<span class="kw">def</span> <span class="fn">main</span>():
+    <span class="kw">try</span>:
+        result = divide(<span class="num">10</span>, <span class="num">0</span>)
+        <span class="kw">print</span>(<span class="str">"Result:"</span>, result)
+    <span class="kw">except</span> ValueError <span class="kw">as</span> e:
+        <span class="kw">print</span>(<span class="str">"Error:"</span>, e)
+    <span class="kw">finally</span>:
+        <span class="kw">print</span>(<span class="str">"Completed."</span>)</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="syntax__panel" id="tab-modules">
+          <div class="dual-code">
+            <div class="dual-code__block">
+              <div class="dual-code__header">
+                <span class="lang-badge lang-badge--swahili">main.swh</span>
+              </div>
+              <pre><code class="swh"><span class="cmt"># Import modules</span>
+<span class="kw">leta</span> <span class="str">"modules/math.swh"</span>
+<span class="kw">leta</span> <span class="str">"modules/strings.swh"</span>
+
+<span class="kw">kazi</span> <span class="fn">kuu</span>() {
+    <span class="cmt"># Use math module</span>
+    <span class="type">namba</span> jibu = math.ongeza_kubwa(<span class="num">10</span>, <span class="num">5</span>)
+    <span class="kw">andika</span>(<span class="str">"Jibu:"</span>, jibu)
+
+    <span class="cmt"># Use strings module</span>
+    <span class="type">maneno</span> salamu = strings.salamu(<span class="str">"Amina"</span>)
+    <span class="kw">andika</span>(salamu)
+}</code></pre>
+            </div>
+            <div class="dual-code__block">
+              <div class="dual-code__header">
+                <span class="lang-badge lang-badge--swahili">modules/math.swh</span>
+              </div>
+              <pre><code class="swh"><span class="cmt"># Math utilities module</span>
+<span class="kw">kazi</span> <span class="fn">ongeza_kubwa</span>(<span class="type">namba</span> a, <span class="type">namba</span> b) <span class="type">namba</span> {
+    <span class="kw">kama</span> a > b {
+        <span class="kw">rudisha</span> a
+    } <span class="kw">sivyo</span> {
+        <span class="kw">rudisha</span> b
+    }
+}
+
+<span class="kw">kazi</span> <span class="fn">gawanya</span>(<span class="type">namba</span> a, <span class="type">namba</span> b) <span class="type">namba</span> {
+    <span class="kw">kama</span> b == <span class="num">0</span> {
+        <span class="kw">tupa</span> <span class="str">"Haiwezekani kugawanya na sifuri"</span>
+    }
+    <span class="kw">rudisha</span> a / b
+}</code></pre>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── MARKET OPPORTUNITY ───────────── -->
+  <section class="market section" id="market">
+    <div class="container">
+      <div class="section-label fade-up">The Opportunity</div>
+      <h2 class="section-title fade-up">A continent waking up to tech.</h2>
+      <p class="section-sub fade-up">East Africa is one of the fastest-growing tech ecosystems on the planet.
+        Kwenda is positioned at its centre.</p>
+
+      <div class="market__grid">
+        <div class="market-card fade-up" style="--delay:.05s">
+          <div class="market-card__num">200M+</div>
+          <div class="market-card__title">Swahili Speakers</div>
+          <p>The most widely spoken language in Sub-Saharan Africa. Tanzania, Kenya, Uganda, Rwanda, DRC — and diaspora worldwide.</p>
+        </div>
+        <div class="market-card fade-up" style="--delay:.1s">
+          <div class="market-card__num">$6B+</div>
+          <div class="market-card__title">African Tech Funding (2023)</div>
+          <p>VC investment in African tech is growing year over year. Infra and EdTech are among the hottest verticals.</p>
+        </div>
+        <div class="market-card fade-up" style="--delay:.15s">
+          <div class="market-card__num">60%</div>
+          <div class="market-card__title">Population Under 25</div>
+          <p>The youngest continent on Earth creates massive demand for education tools — especially in local languages.</p>
+        </div>
+        <div class="market-card fade-up" style="--delay:.2s">
+          <div class="market-card__num">Zero</div>
+          <div class="market-card__title">Direct Competitors</div>
+          <p>No other production-ready programming language targets Swahili natively. Kwenda occupies an uncontested space.</p>
+        </div>
+      </div>
+
+      <div class="market__use-cases fade-up">
+        <h3>Where Kwenda Fits</h3>
+        <div class="use-cases__grid">
+          <div class="use-case">
+            <span class="use-case__icon">🎓</span>
+            <strong>Education</strong>
+            <p>Universities, secondary schools, and coding bootcamps across East Africa teaching CS in Swahili.</p>
+          </div>
+          <div class="use-case">
+            <span class="use-case__icon">💻</span>
+            <strong>Developer Tooling</strong>
+            <p>IDE plugins, linters, formatters, and a package ecosystem built around the Kwenda runtime.</p>
+          </div>
+          <div class="use-case">
+            <span class="use-case__icon">🌐</span>
+            <strong>Web & API Platform</strong>
+            <p>A future Kwenda-to-bytecode compiler enabling web backends, REST APIs, and microservices.</p>
+          </div>
+          <div class="use-case">
+            <span class="use-case__icon">📱</span>
+            <strong>Mobile Learning Apps</strong>
+            <p>Interactive Kwenda playground apps making coding accessible from low-cost Android devices.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── KEYWORD TABLE ───────────── -->
+  <section class="keywords section">
+    <div class="container">
+      <div class="section-label fade-up">Vocabulary</div>
+      <h2 class="section-title fade-up">50+ keywords, all Swahili.</h2>
+      <div class="kw-table-wrap fade-up">
+        <table class="kw-table">
+          <thead>
+            <tr><th>Kwenda</th><th>Meaning</th><th>English Equivalent</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>kazi</code></td><td>Function / Work</td><td><code>function / def</code></td></tr>
+            <tr><td><code>kuu</code></td><td>Main / Great</td><td><code>main()</code></td></tr>
+            <tr><td><code>andika</code></td><td>Write / Print</td><td><code>print()</code></td></tr>
+            <tr><td><code>ingiza</code></td><td>Enter / Input</td><td><code>input()</code></td></tr>
+            <tr><td><code>kama</code></td><td>Like / If</td><td><code>if</code></td></tr>
+            <tr><td><code>sivyo</code></td><td>Otherwise</td><td><code>else</code></td></tr>
+            <tr><td><code>wakati</code></td><td>While / Time</td><td><code>while</code></td></tr>
+            <tr><td><code>kwa</code></td><td>For / By</td><td><code>for</code></td></tr>
+            <tr><td><code>darasa</code></td><td>Class / Classroom</td><td><code>class</code></td></tr>
+            <tr><td><code>unda</code></td><td>Create / Build</td><td><code>new / __init__</code></td></tr>
+            <tr><td><code>hii</code></td><td>This</td><td><code>this / self</code></td></tr>
+            <tr><td><code>rudisha</code></td><td>Return / Give back</td><td><code>return</code></td></tr>
+            <tr><td><code>jaribu</code></td><td>Try / Attempt</td><td><code>try</code></td></tr>
+            <tr><td><code>shika</code></td><td>Catch / Hold</td><td><code>catch</code></td></tr>
+            <tr><td><code>hatimaye</code></td><td>Finally / Eventually</td><td><code>finally</code></td></tr>
+            <tr><td><code>tupa</code></td><td>Throw</td><td><code>throw / raise</code></td></tr>
+            <tr><td><code>leta</code></td><td>Bring / Import</td><td><code>import</code></td></tr>
+            <tr><td><code>kweli</code></td><td>Truth / True</td><td><code>true</code></td></tr>
+            <tr><td><code>uwongo</code></td><td>Lie / False</td><td><code>false</code></td></tr>
+            <tr><td><code>vunja</code></td><td>Break</td><td><code>break</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── ROADMAP ───────────── -->
+  <section class="roadmap section" id="roadmap">
+    <div class="container">
+      <div class="section-label fade-up">What's Next</div>
+      <h2 class="section-title fade-up">A clear path forward.</h2>
+
+      <div class="timeline">
+        <div class="timeline__item timeline__item--done fade-up" style="--delay:.05s">
+          <div class="timeline__dot"></div>
+          <div class="timeline__content">
+            <span class="timeline__phase">Phase 1 — Complete</span>
+            <h3>Core Language</h3>
+            <p>Variables, functions, control flow, loops, OOP, modules, error handling, file I/O, bilingual error messages.</p>
+          </div>
+        </div>
+        <div class="timeline__item timeline__item--active fade-up" style="--delay:.1s">
+          <div class="timeline__dot"></div>
+          <div class="timeline__content">
+            <span class="timeline__phase">Phase 2 — In Progress</span>
+            <h3>Standard Library & Tooling</h3>
+            <p>Expanded math and string modules, array utilities, a package manager, and VS Code / Zed language extension.</p>
+          </div>
+        </div>
+        <div class="timeline__item fade-up" style="--delay:.15s">
+          <div class="timeline__dot"></div>
+          <div class="timeline__content">
+            <span class="timeline__phase">Phase 3 — Planned</span>
+            <h3>Compiler & Performance</h3>
+            <p>Kwenda-to-bytecode compiler, REPL, list comprehensions, lambda functions, and optimised runtime.</p>
+          </div>
+        </div>
+        <div class="timeline__item fade-up" style="--delay:.2s">
+          <div class="timeline__dot"></div>
+          <div class="timeline__content">
+            <span class="timeline__phase">Phase 4 — Vision</span>
+            <h3>Ecosystem & Community</h3>
+            <p>Online playground, curriculum partnerships with East African universities, community package registry, and mobile IDE.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── ARCHITECTURE ───────────── -->
+  <section class="arch section">
+    <div class="container">
+      <div class="section-label fade-up">Under the Hood</div>
+      <h2 class="section-title fade-up">Built with Go. Built to scale.</h2>
+      <p class="section-sub fade-up">Kwenda's interpreter follows a clean, well-understood pipeline — ready for compiler extensions.</p>
+
+      <div class="arch__pipeline fade-up">
+        <div class="arch__step">
+          <div class="arch__step-icon">📄</div>
+          <div class="arch__step-label">Source (.swh)</div>
+        </div>
+        <div class="arch__arrow">→</div>
+        <div class="arch__step">
+          <div class="arch__step-icon">🔤</div>
+          <div class="arch__step-label">Lexer</div>
+          <div class="arch__step-sub">Tokenisation</div>
+        </div>
+        <div class="arch__arrow">→</div>
+        <div class="arch__step">
+          <div class="arch__step-icon">🌳</div>
+          <div class="arch__step-label">Parser</div>
+          <div class="arch__step-sub">AST Generation</div>
+        </div>
+        <div class="arch__arrow">→</div>
+        <div class="arch__step">
+          <div class="arch__step-icon">⚙️</div>
+          <div class="arch__step-label">Interpreter</div>
+          <div class="arch__step-sub">AST Execution</div>
+        </div>
+        <div class="arch__arrow">→</div>
+        <div class="arch__step">
+          <div class="arch__step-icon">✅</div>
+          <div class="arch__step-label">Output</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── CTA ───────────── -->
+  <section class="cta-section">
+    <div class="cta-section__glow" aria-hidden="true"></div>
+    <div class="container cta-section__inner fade-up">
+      <h2>Ready to invest in<br><em class="gradient-text">the future of inclusive coding?</em></h2>
+      <p>Kwenda is open source and actively developed. Get involved, star the repo, or reach out to discuss partnerships and funding.</p>
+      <div class="cta-section__btns">
+        <a href="https://github.com/limo39/Kwenda" target="_blank" rel="noopener" class="btn btn--primary btn--lg">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61-.546-1.386-1.332-1.755-1.332-1.755-1.09-.745.083-.73.083-.73 1.205.085 1.84 1.238 1.84 1.238 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23A11.52 11.52 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.29-1.552 3.297-1.23 3.297-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.807 5.625-5.48 5.92.43.372.815 1.102.815 2.222 0 1.606-.015 2.896-.015 3.286 0 .322.216.697.825.578C20.565 21.795 24 17.298 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          Star on GitHub
+        </a>
+        <a href="https://github.com/limo39/Kwenda/issues" target="_blank" rel="noopener" class="btn btn--secondary btn--lg">
+          Contribute
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── FOOTER ───────────── -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#" class="nav__logo">
+          <span class="logo-mark">K</span>
+          <span class="logo-text">wenda</span>
+        </a>
+        <p>Kwenda ni zaidi ya lugha ya programu —<br>ni daraja kuelekea teknolojia kwa wote.</p>
+        <p class="footer__translation"><em>Kwenda is more than a programming language — it's a bridge to technology for everyone.</em></p>
+      </div>
+      <div class="footer__links">
+        <div class="footer__col">
+          <strong>Project</strong>
+          <a href="https://github.com/limo39/Kwenda" target="_blank" rel="noopener">GitHub Repository</a>
+          <a href="https://github.com/limo39/Kwenda/blob/main/README.md" target="_blank" rel="noopener">Documentation</a>
+          <a href="https://github.com/limo39/Kwenda/tree/main/examples" target="_blank" rel="noopener">Examples</a>
+        </div>
+        <div class="footer__col">
+          <strong>Language</strong>
+          <a href="#features">Features</a>
+          <a href="#syntax">Syntax Tour</a>
+          <a href="#roadmap">Roadmap</a>
+        </div>
+        <div class="footer__col">
+          <strong>Get Involved</strong>
+          <a href="https://github.com/limo39/Kwenda/issues" target="_blank" rel="noopener">Issues</a>
+          <a href="https://github.com/limo39/Kwenda/pulls" target="_blank" rel="noopener">Pull Requests</a>
+          <a href="https://github.com/limo39/Kwenda/discussions" target="_blank" rel="noopener">Discussions</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="container">
+        <span>© 2025 Kwenda Project. Open source under an open licence.</span>
+        <span>Built with ❤️ for East Africa</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# GitHub Pages configuration for Kwenda landing page
+# This tells GitHub Pages to serve the site as-is (no Jekyll processing needed)
+
+theme: null
+plugins: []
+
+# Site metadata
+title: "Kwenda - Programming in Swahili"
+description: "The first fully-featured programming language with native Swahili syntax. Making coding accessible to 200+ million East African speakers."
+url: ""
+
+# Exclude files from the built site
+exclude:
+  - README.md
+  - "*.json"
+  - node_modules/
+
+# Include all HTML/CSS/JS as static files
+include:
+  - "*.html"
+  - "*.css"
+  - "*.js"
